@@ -1,0 +1,8 @@
+{
+  "name": "usted-room-allocation",
+  "private": true,
+  "packageManager": "npm@9.8.1",
+  "workspaces": [
+    "backend"
+  ]
+}

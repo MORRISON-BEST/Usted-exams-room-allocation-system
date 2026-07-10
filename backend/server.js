@@ -1,0 +1,42 @@
+// backend/server.js – Express entry point
+require('dotenv').config();
+
+const express    = require('express');
+const cors       = require('cors');
+const rateLimit  = require('express-rate-limit');
+const path       = require('path');
+
+const routes = require('./routes/index');
+
+const app  = express();
+const PORT = process.env.PORT || 5000;
+
+// ── Security & parsing ────────────────────────────────────────────────────
+app.use(cors({
+  origin:      process.env.FRONTEND_URL || '*',
+  credentials: true,
+}));
+
+// Rate-limit login endpoint to prevent brute force
+const loginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,   // 15 minutes
+  max:      20,
+  message:  { error: 'Too many login attempts. Try again in 15 minutes.' },
+});
+app.use('/api/auth/login', loginLimiter);
+
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: true }));
+
+// ── API routes ────────────────────────────────────────────────────────────
+app.use('/api', routes);
+
+// ── Start only when run directly (supports Vercel serverless usage) ──────────
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`🚀  USTED Room Allocation Server running on http://localhost:${PORT}`);
+    console.log(`    Environment : ${process.env.NODE_ENV || 'development'}`);
+  });
+}
+
+module.exports = app;
