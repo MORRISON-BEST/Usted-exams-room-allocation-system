@@ -68,9 +68,22 @@ document.addEventListener('DOMContentLoaded', () => {
       if (f) { document.getElementById('studentFile').files = e.dataTransfer.files; onFileSelected({ files:[f] }); }
     });
   }
+  const menuBtn = document.getElementById('mobileMenuBtn');
+  const backdrop = document.getElementById('sidebarBackdrop');
+  if (menuBtn) menuBtn.addEventListener('click', openMobileMenu);
+  if (backdrop) backdrop.addEventListener('click', closeMobileMenu);
   document.addEventListener('click', e => {
     if (e.target.classList.contains('modal-overlay')) e.target.classList.remove('open');
   });
+  document.querySelectorAll('.sidebar-nav .nav-item').forEach(button => {
+    button.addEventListener('click', () => {
+      if (window.innerWidth <= 980) closeMobileMenu();
+    });
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 980) closeMobileMenu();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMobileMenu(); });
 
   if (token && currentUser) launchApp();
 });
@@ -169,9 +182,18 @@ function logout() {
   localStorage.removeItem('usted_token'); localStorage.removeItem('usted_user');
   if (examChart) { examChart.destroy(); examChart = null; }
   if (attChart)  { attChart.destroy();  attChart  = null; }
+  closeMobileMenu();
   document.getElementById('mainApp').style.display    = 'none';
   document.getElementById('loginScreen').style.display = 'flex';
   document.getElementById('loginForm').reset();
+}
+
+function openMobileMenu() {
+  document.body.classList.add('sidebar-open');
+}
+
+function closeMobileMenu() {
+  document.body.classList.remove('sidebar-open');
 }
 
 // ═══════════════════════ INVIGILATOR DASHBOARD ═══════════════════════════

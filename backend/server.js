@@ -30,7 +30,12 @@ app.use(express.urlencoded({ extended: true }));
 
 // ── API routes ────────────────────────────────────────────────────────────
 app.use('/api', routes);
-
+// ── Serve frontend static files and SPA routing ─────────────────────────────
+const frontendPath = path.join(__dirname, '../frontend');
+app.use(express.static(frontendPath));
+app.get('*', (_req, res) => {
+  res.sendFile(path.join(frontendPath, 'index.html'));
+});
 // ── Start only when run directly (supports Vercel serverless usage) ──────────
 if (require.main === module) {
   app.listen(PORT, () => {

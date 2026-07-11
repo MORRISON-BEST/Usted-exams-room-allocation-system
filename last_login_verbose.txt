@@ -1,0 +1,100 @@
+﻿curl.exe : Note: Unnecessary use of -X or --request, POST is already inferred.
+At line:1 char:160
++ ...  LOGIN---'; curl.exe -v -X POST -H "Content-Type: application/json" - ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Note: Unnecessa...ready inferred. 
+   :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0* 
+Host usted-exams-room-allocation-system-dsrkcbk7j.vercel.app:443 was resolved.
+* IPv6: (none)
+* IPv4: 216.198.79.3, 64.29.17.3
+*   Trying 216.198.79.3:443...
+* schannel: disabled automatic use of client certificate
+* ALPN: curl offers http/1.1
+* ALPN: server accepted http/1.1
+* Established connection to 
+usted-exams-room-allocation-system-dsrkcbk7j.vercel.app (216.198.79.3 port 
+443) from 192.168.1.20 port 50097 
+* using HTTP/1.x
+> POST /api/auth/login HTTP/1.1
+
+> Host: usted-exams-room-allocation-system-dsrkcbk7j.vercel.app
+
+> User-Agent: curl/8.19.0
+
+> Accept: */*
+
+> Content-Type: application/json
+
+> Content-Length: 41
+
+> 
+
+} [41 bytes data]
+* upload completely sent off: 41 bytes
+* schannel: remote party requests renegotiation
+* schannel: renegotiating SSL/TLS connection
+* schannel: SSL/TLS connection renegotiated
+< HTTP/1.1 400 Bad Request
+
+< Access-Control-Allow-Credentials: true
+
+< Access-Control-Allow-Origin: 
+https://usted-exams-room-allocation-system.vercel.app
+
+< Cache-Control: public, max-age=0, must-revalidate
+
+< Content-Length: 138
+
+< Content-Security-Policy: default-src 'none'
+
+< Content-Type: text/html; charset=utf-8
+
+< Date: Sat, 11 Jul 2026 09:05:44 GMT
+
+< Server: Vercel
+
+< Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+
+< Vary: Origin
+
+< X-Content-Type-Options: nosniff
+
+< X-Powered-By: Express
+
+< X-Ratelimit-Limit: 20
+
+< X-Ratelimit-Remaining: 18
+
+< X-Ratelimit-Reset: 1783761622
+
+< X-Robots-Tag: noindex
+
+< X-Vercel-Cache: MISS
+
+< X-Vercel-Id: cpt1::iad1::9z6jq-1783760744784-65171d3f385c
+
+< 
+
+{ [138 bytes data]
+
+100    179 100    138 100     41    176     52                              0
+100    179 100    138 100     41    176     52                              0
+100    179 100    138 100     41    176     52                              0
+* Connection #0 to host 
+usted-exams-room-allocation-system-dsrkcbk7j.vercel.app:443 left intact
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>Bad Request</pre>
+</body>
+</html>

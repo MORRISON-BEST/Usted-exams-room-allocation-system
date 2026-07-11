@@ -7,7 +7,7 @@ const db     = require('../config/db');
 
 (async () => {
   try {
-    const password  = 'Admin@USTED2024';
+    const password  = '123456';
     const hash      = await bcrypt.hash(password, 12);
 
     await db.execute(`
@@ -18,8 +18,7 @@ const db     = require('../config/db');
 
     console.log('✅  Admin seeded');
     console.log('   Username : admin');
-    console.log('   Password : Admin@USTED2024');
-    console.log('   ⚠️  Change this password after first login!');
+    console.log('   Password : 123456');
     process.exit(0);
   } catch (err) {
     console.error('Seed error:', err.message);
